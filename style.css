@@ -53,10 +53,10 @@ button { cursor: pointer; }
 .nav-links { display: flex; gap: clamp(1rem, 2vw, 2rem); }
 .nav-links a { padding: .6rem 0; font-weight: 700; text-decoration: none; background: linear-gradient(var(--berry), var(--berry)) 0 85%/0 2px no-repeat; transition: background-size .3s; }
 .nav-links a:hover { background-size: 100% 2px; }
-/* silver mark with the name beside it, as tall as the round buttons; the silver darkens with the page so it stays readable */
-.logo { display: flex; align-items: center; gap: .55rem; height: 2.75rem; text-decoration: none; white-space: nowrap; }
-.logo img { width: 2.75rem; height: 2.75rem; filter: drop-shadow(0 2px 3px #2b2f3640); }
-.logo span { padding-bottom: .12em; --dark: color-mix(in srgb, #2a2f38 var(--shift), #555b65); --shine: color-mix(in srgb, #5a626e var(--shift), #8a919b); background: linear-gradient(100deg, var(--dark), var(--shine) 30%, var(--dark) 55%, var(--shine) 78%, var(--dark)); -webkit-background-clip: text; background-clip: text; color: transparent; font: 400 1.22rem/.98 var(--display); }
+/* silver mark with the name beside it, a little smaller than the round buttons; the silver darkens with the page so it stays readable */
+.logo { display: flex; align-items: center; gap: .45rem; height: 2.75rem; text-decoration: none; white-space: nowrap; }
+.logo img { width: 2.1rem; height: 2.1rem; filter: drop-shadow(0 2px 3px #2b2f3640); }
+.logo span { padding-bottom: .12em; --dark: color-mix(in srgb, #2a2f38 var(--shift), #555b65); --shine: color-mix(in srgb, #5a626e var(--shift), #8a919b); background: linear-gradient(100deg, var(--dark), var(--shine) 30%, var(--dark) 55%, var(--shine) 78%, var(--dark)); -webkit-background-clip: text; background-clip: text; color: transparent; font: 400 .98rem/1 var(--display); }
 .nav-actions { display: flex; justify-content: flex-end; align-items: center; gap: .7rem; }
 .bag-btn { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px solid var(--plum); border-radius: 50%; background: none; }
 .bag-btn svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
