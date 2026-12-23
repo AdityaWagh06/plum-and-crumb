@@ -224,3 +224,14 @@ body:has(.bag[open]) { overflow: hidden; }
 .toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 30; width: max-content; max-width: calc(100vw - 2rem); padding: .8rem 1.4rem; border-radius: 99px; background: var(--plum); color: #fff; font-weight: 600; box-shadow: 0 10px 30px #2b211c40; translate: -50% 200%; visibility: hidden; transition: translate .4s var(--ease), visibility .4s; }
 .toast.show { translate: -50% 0; visibility: visible; }
 
+/* menu page */
+.menu-page { padding: clamp(2.5rem, 5vw, 4.5rem) var(--pad) 0; }
+.filters { position: sticky; top: 5rem; z-index: 5; display: flex; gap: .5rem; margin: 2.5rem calc(var(--pad) * -1) 0; padding: 1rem var(--pad); background-color: var(--white); overflow-x: auto; scrollbar-width: none; }
+.filters button { flex: none; min-height: 2.75rem; padding: .4rem 1.3rem; border: 1px solid var(--plum); border-radius: 99px; background: none; font-weight: 600; }
+.filters button[aria-pressed=true] { background: var(--plum); color: #fff; }
+.menu-cat { margin: 0 calc(var(--pad) * -1); padding: 3.5rem var(--pad); }
+.menu-cat { background-color: var(--white); }
+.menu-cat:nth-child(odd) { background-color: var(--soft); }
+.menu-cat h2 { padding-bottom: 1rem; border-bottom: 1px solid var(--plum); }
+.dish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.5rem 1rem; padding-top: 1.5rem; }
+

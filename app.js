@@ -182,3 +182,14 @@ if ($('#favs')) {
     whatsapp(`Hi Plum & Crumb, please book a table.\nName: ${f.get('name')}\nDate: ${f.get('date')}\nTime: ${f.get('time')}\nGuests: ${f.get('guests')}`);
   };
 }
+
+if ($('#menu')) {
+  const cats = [...new Set(Object.values(MENU).map(d => d[1]).filter(Boolean))];
+  $('#filters').innerHTML = ['All', ...cats].map(c => `<button data-cat="${c}">${c}</button>`).join('');
+  const show = cat => {
+    $('#filters').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+    $('#menu').innerHTML = cats.filter(c => cat === 'All' || c === cat).map(c => `<section class="menu-cat"><h2>${c}</h2><div class="dish-grid">${Object.keys(MENU).filter(id => MENU[id][1] === c).map(dish).join('')}</div></section>`).join('');
+  };
+  $('#filters').onclick = e => e.target.dataset.cat && show(e.target.dataset.cat);
+  show('All');
+}
