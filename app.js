@@ -193,6 +193,50 @@ if ($('#menu')) {
   $('#filters').onclick = e => e.target.dataset.cat && show(e.target.dataset.cat);
   show('All');
 }
+
+/* ---------- motion ---------- */
+if (!calm) {
+  const floats = [...document.querySelectorAll('[data-speed]')];
+  let queued = false;
+  const drift = () => {
+    queued = false;
+    for (const el of floats) {
+      const box = el.parentElement.getBoundingClientRect();
+      if (box.bottom < -200 || box.top > innerHeight + 200) continue;
+      const off = el.closest('.hero') ? scrollY * .4 : box.top + box.height / 2 - innerHeight / 2;
+      el.style.translate = `0 ${(off * el.dataset.speed).toFixed(1)}px`;
+    }
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(drift); } }, { passive: true });
+  drift();
+
+  $('.hero')?.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const { style } = e.currentTarget;
+    style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3));
+    style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3));
+  });
+
+  const seen = new IntersectionObserver(items => items.forEach(i => {
+    if (i.isIntersecting) { i.target.classList.add('in'); seen.unobserve(i.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.craft-card > img, .place-photos img, .story > img, .combo-sum img, .review-grid figure').forEach(el => { el.classList.add('reveal'); seen.observe(el); });
+
+  if (window.gsap && $('.hero')) document.fonts.ready.then(() => {
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+    // Headings rise line by line out of a mask.
+    document.querySelectorAll('main h2').forEach(h => {
+      const story = h.closest('.story');
+      SplitText.create(h, story ? { type: 'words' } : {
+        type: 'lines', mask: 'lines', linesClass: 'line', autoSplit: true,
+        onSplit: s => gsap.from(s.lines, { yPercent: 110, duration: 1, stagger: .09, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } }),
+      });
+      if (story) gsap.from(h.children, { color: '#86abc8', stagger: .1, ease: 'none', scrollTrigger: { trigger: h, start: 'top 75%', end: 'bottom 55%', scrub: true } });
+    });
+    addEventListener('load', () => ScrollTrigger.refresh());
+  });
+}
+
 /* ---------- loader ---------- */
 // The CSS also hides the loader after 5s, so a failed image can never trap the page.
 const loader = $('.loader'), started = performance.now();
