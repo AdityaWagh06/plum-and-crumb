@@ -51,3 +51,27 @@ button { cursor: pointer; }
 .mobile-nav { position: absolute; inset: 100% 0 auto; display: flex; flex-direction: column; height: calc(100dvh - 100%); padding: 1.5rem var(--pad); background: var(--white); overflow: hidden auto; }
 .mobile-nav a { padding: .55rem 0; font: 400 2.5rem/1.1 var(--display); text-decoration: none; }
 .mobile-nav img { width: 75%; margin: auto -12% -8% auto; rotate: -12deg; }
+
+/* full-width sections, one screen each, in two alternating shades */
+main > section, .hero { min-height: calc(100svh - 5rem); align-content: center; padding: clamp(3.5rem, 5vw, 5rem) var(--pad); }
+main > section:nth-of-type(odd), .site-footer { background: var(--soft); }
+
+/* hero: the drink stands in the gap between the two headline words */
+.hero { position: relative; z-index: 2; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-block: 1.5rem clamp(6.5rem, 9.5vw, 11rem); overflow-x: clip; }
+h1 { font-size: clamp(3rem, 7.6vw, 7rem); }
+.hero h1 { grid-area: 1/1; align-self: center; display: flex; justify-content: space-between; font-size: min(10.4vw, 11.5rem); line-height: 1; letter-spacing: -.035em; }
+.hero-art { grid-area: 1/1; position: relative; place-self: center; height: min(50svh, 40vw); aspect-ratio: .8; pointer-events: none; }
+.hero-drink { position: absolute; inset: 0; z-index: 3; will-change: transform; }
+.hero-cup { width: 100%; height: 100%; object-fit: contain; object-position: bottom; rotate: 5deg; filter: drop-shadow(0 34px 26px #2b211c3d); }
+.cup-turn { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; rotate: 5deg; }
+.hero .float { z-index: 2; }
+.float { position: absolute; filter: drop-shadow(0 18px 14px #2b211c33); will-change: translate; }
+.f-croissant { width: 34%; left: -20%; bottom: -1%; rotate: -8deg; }
+.f-donut { width: 30%; right: -18%; bottom: -1%; rotate: 9deg; }
+.f-bean1 { width: 13%; left: -20%; top: 6%; rotate: 20deg; }
+.f-bean2 { width: 11%; right: -16%; top: 0; rotate: -30deg; }
+.f-bean3 { width: 9%; right: -34%; top: 22%; rotate: 70deg; }
+.hero-foot { grid-area: 2/1; display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+.lede { max-width: 16rem; margin-bottom: 1.4rem; font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; }
+.hero-foot > :last-child { align-self: start; }
+.meta { font-size: 1rem; text-align: right; }
