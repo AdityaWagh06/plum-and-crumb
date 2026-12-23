@@ -173,3 +173,19 @@ summary::after { content: "+"; font: 700 1.6rem/1 var(--body); transition: rotat
 details[open] summary::after { rotate: 45deg; }
 details p { margin: 0 2rem 1.4rem 0; }
 
+/* banner */
+.banner { display: grid; grid-template-columns: 1fr minmax(auto, 44rem) 1fr; align-items: center; gap: 1rem; text-align: center; overflow: clip; }
+.banner > img { width: 100%; max-height: 27rem; object-fit: contain; filter: drop-shadow(0 22px 18px #2b211c38); }
+.banner > img:first-child { rotate: -6deg; }
+.banner > img:last-child { rotate: 6deg; }
+.banner .btn { margin-top: 2rem; }
+
+/* visit */
+.visit { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+.visit dl { margin: 2rem 0; }
+form { display: grid; gap: 1.6rem; }
+form h3 { font-size: 2rem; }
+label { display: grid; gap: .3rem; min-width: 0; font-weight: 700; }
+input { width: 100%; min-width: 0; min-height: 3.1rem; padding: .6rem 0; border: 0; border-bottom: 1px solid var(--plum); border-radius: 0; background: none; font-size: 1.15rem; font-weight: 500; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+

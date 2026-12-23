@@ -1,3 +1,7 @@
+// Set to the café's number with country code, digits only (e.g. "919800000000").
+// Empty: WhatsApp opens and the guest picks who to send to.
+const WHATSAPP = '';
+
 // id: [name, category, image alt, [[size, price], ...], width, height]
 const MENU = {
   botanicup: ['House filter to go', 'Coffee', 'Cream takeaway cup with coffee leaves, red cherries and a green wave', [['Small', 150], ['Large', 190]], 744, 1200],
@@ -51,6 +55,7 @@ burger.onclick = () => setNav(mobileNav.hidden);
 mobileNav.onclick = e => e.target.closest('a') && setNav(false);
 addEventListener('keydown', e => e.key === 'Escape' && setNav(false));
 matchMedia('(min-width: 861px)').onchange = () => setNav(false);
+const whatsapp = text => open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 
 /* ---------- dishes ---------- */
 const dish = id => {
@@ -86,4 +91,11 @@ if ($('#favs')) {
   const strip = words.map((w, i) => i % 2 ? `<img src="images/${w}.webp" alt="">` : `<span>${w}</span>`).join('');
   $('#marquee').innerHTML = strip.repeat(2);
 
+  const form = $('#booking'), now = new Date();
+  form.date.min = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  form.onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    whatsapp(`Hi Plum & Crumb, please book a table.\nName: ${f.get('name')}\nDate: ${f.get('date')}\nTime: ${f.get('time')}\nGuests: ${f.get('guests')}`);
+  };
 }

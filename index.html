@@ -127,7 +127,28 @@
     </div>
   </section>
 
+  <section class="banner"><img src="images/cake.webp" width="1008" height="1200" alt="" loading="lazy"><div><h2>Your table is warm. So is the croissant.</h2><a class="btn" href="menu.html">Order now</a></div><img src="images/mug.webp" width="1100" height="881" alt="" loading="lazy"></section>
 
+  <section class="visit" id="visit">
+    <div>
+      <h2>Come and find us</h2>
+      <dl>
+        <div><dt>Address</dt><dd>12 Orchard Lane, Koregaon Park, Pune</dd></div>
+        <div><dt>Hours</dt><dd>Every day, 8 AM to 10 PM</dd></div>
+      </dl>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Koregaon+Park+Pune" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+    <form id="booking">
+      <h3>Book a table</h3>
+      <label>Your name<input name="name" autocomplete="name" required maxlength="60"></label>
+      <div class="row">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Time<input name="time" type="time" min="08:00" max="21:00" required></label>
+      </div>
+      <label>Guests<input name="guests" type="number" min="1" max="10" value="2" required></label>
+      <button class="btn">Send on WhatsApp</button>
+    </form>
+  </section>
 </main>
 <script src="app.js?v=27"></script>
 </body>
