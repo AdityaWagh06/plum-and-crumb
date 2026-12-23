@@ -75,6 +75,20 @@ h1 { font-size: clamp(3rem, 7.6vw, 7rem); }
 .lede { max-width: 16rem; margin-bottom: 1.4rem; font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; }
 .hero-foot > :last-child { align-self: start; }
 .meta { font-size: 1rem; text-align: right; }
+
+/* about */
+.about { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 1.5rem; padding-top: clamp(5.5rem, 8vw, 9rem); text-align: center; overflow: clip; isolation: isolate; }
+.about h2 { order: -2; grid-column: 1 / -1; }
+.about-text { order: -1; text-align: left; }
+.about-art { position: relative; width: 100%; height: clamp(21rem, 50svh, 38rem); }
+.about-glass { position: relative; z-index: 1; height: 100%; width: auto; margin: auto; rotate: 5deg; filter: drop-shadow(0 30px 30px #2b211c40); }
+.about-text { max-width: 36rem; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.5; }
+.about-text em { color: var(--berry); }
+.spin { position: relative; display: grid; place-items: center; width: 8rem; height: 8rem; margin: auto; font-size: 1.8rem; text-decoration: none; }
+.spin svg { position: absolute; inset: 0; animation: turn 16s linear infinite; }
+.spin text { fill: var(--berry); font: 700 12.5px var(--body); }
+@keyframes turn { to { rotate: 360deg; } }
+
 /* favourites: a printed list, with the chosen dish beside it */
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; }
 .section-head h2 { font-size: clamp(2.5rem, 4.9vw, 4.6rem); }
