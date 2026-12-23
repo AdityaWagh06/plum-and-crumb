@@ -67,6 +67,10 @@ main > section:nth-of-type(odd), .site-footer { background: var(--soft); }
 
 /* hero: the drink stands in the gap between the two headline words */
 .hero { position: relative; z-index: 2; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-block: 1.5rem clamp(6.5rem, 9.5vw, 11rem); overflow-x: clip; }
+/* the hero waits on screen for this much extra scroll, so the cup can move slowly */
+.stage.long::after { content: ""; display: block; height: 100svh; }
+/* --tall is the hero height, from app.js: on short screens it waits only once its button is in view */
+.stage.long .hero { position: sticky; top: min(5rem, 100svh - var(--tall)); }
 h1 { font-size: clamp(3rem, 7.6vw, 7rem); }
 .hero h1 { grid-area: 1/1; align-self: center; display: flex; justify-content: space-between; font-size: min(10.4vw, 11.5rem); line-height: 1; letter-spacing: -.035em; }
 .hero-art { grid-area: 1/1; position: relative; place-self: center; height: min(50svh, 40vw); aspect-ratio: .8; pointer-events: none; }
@@ -98,6 +102,9 @@ h1 { font-size: clamp(3rem, 7.6vw, 7rem); }
 @keyframes rise { from { opacity: 0; transform: translateY(60px) scale(.96); } }
 
 /* about */
+/* the hero drink scrolls down into the place held by .about-glass */
+.travels .about-glass { visibility: hidden; }
+.travels .note { opacity: 0; transform: translateY(14px); }
 .about { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 1.5rem; padding-top: clamp(5.5rem, 8vw, 9rem); text-align: center; overflow: clip; isolation: isolate; }
 .story > img { grid-area: 1 / 2; }
 .about h2 { order: -2; grid-column: 1 / -1; }
@@ -269,6 +276,7 @@ body:has(.bag[open]) { overflow: hidden; }
   .filters { top: 4.25rem; }
   html { scroll-padding-top: 4.25rem; }
   main > section, .hero { min-height: calc(100svh - 4.25rem); }
+  .stage.long .hero { top: min(4.25rem, 100svh - var(--tall)); }
   .about, .place, .story, .faq, .visit, .fav { grid-template-columns: minmax(0, 1fr); }
   .about-art { height: clamp(17rem, 84vw, 32rem); }
   .note { display: block; position: absolute; width: 4.7rem; font-size: .69rem; line-height: 1.35; text-align: left; }

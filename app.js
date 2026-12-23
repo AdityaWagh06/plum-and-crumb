@@ -233,6 +233,31 @@ if (!calm) {
       });
       if (story) gsap.from(h.children, { color: '#86abc8', stagger: .1, ease: 'none', scrollTrigger: { trigger: h, start: 'top 75%', end: 'bottom 55%', scrub: true } });
     });
+    // The hero drink swings down in a curve, turning once like a cup on a turntable, and lands exactly on .about-glass.
+    const art = $('.hero-art'), drink = $('.hero-drink'), slot = $('.about-glass'), about = $('.about'), header = $('#header');
+    about.classList.add('travels');
+    const stage = $('.stage'), size = () => stage.style.setProperty('--tall', `${$('.hero').offsetHeight}px`);
+    size();
+    ScrollTrigger.addEventListener('refreshInit', size);
+    stage.classList.add('long');
+    // Measured inside each section, because the hero sticks while the page scrolls past it.
+    const mid = (el, from, size, home, edge) => { const a = el.getBoundingClientRect(); return a[from] + a[size] / 2 - home.getBoundingClientRect()[edge]; };
+    const dx = () => mid(slot, 'left', 'width', about, 'left') - mid(art, 'left', 'width', about, 'left');
+    const dy = () => mid(slot, 'top', 'height', about, 'top') - mid(art, 'top', 'height', $('.hero'), 'bottom');
+    const swing = k => () => k * Math.min(innerWidth * (innerWidth > 860 ? .16 : .13), 240);
+    const line = () => `top top+=${header.offsetHeight}`;
+    const tl = gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: '.stage', start: line, endTrigger: about, end: line, scrub: 1.6, invalidateOnRefresh: true } });
+    tl.to(drink, { y: dy, duration: .78 }, .22)
+      .to(drink, { x: swing(1), duration: .3 }, 0)
+      .to(drink, { x: swing(-1), duration: .38 }, .3)
+      .to(drink, { x: dx, duration: .32 }, .68)
+      .to(drink, { rotation: 7, duration: .3 }, 0)
+      .to(drink, { rotation: -9, duration: .38 }, .3)
+      .to(drink, { rotation: 0, duration: .32 }, .68)
+      .to(drink, { scale: 1.16, duration: .45 }, 0)
+      .to(drink, { scale: () => slot.offsetHeight / drink.offsetHeight, duration: .55 }, .45)
+      .to('.ghost p', { opacity: 0, duration: .06, ease: 'none' }, 0)
+      .to('.about .note', { opacity: 1, y: 0, duration: .1, stagger: .02 }, .84);
     addEventListener('load', () => ScrollTrigger.refresh());
   });
 }
