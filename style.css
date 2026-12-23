@@ -114,3 +114,18 @@ h1 { font-size: clamp(3rem, 7.6vw, 7rem); }
 .sizes i { position: absolute; right: .8rem; top: 50%; translate: 0 -50%; font: 700 1.3rem/1 var(--body); }
 .sizes button:hover { background: var(--plum); color: #fff; }
 .sizes button:active { background: var(--berry); transform: scale(.98); }
+/* craft */
+.craft { text-align: center; }
+.intro { max-width: 40rem; margin: 1.2rem auto 0; }
+.craft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 4rem); margin-top: 1.5rem; }
+.craft-card:nth-child(2) { margin-top: 2rem; }
+.craft-card > img { width: 100%; height: clamp(13rem, 33svh, 21rem); object-fit: contain; filter: drop-shadow(0 20px 16px #2b211c33); }
+.craft-card h3 { margin-top: 1.6rem; font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+.craft-card p { max-width: 21rem; margin: .5rem auto 0; }
+
+.marquee { padding: 1rem 0; overflow: hidden; background-color: var(--white); }
+.marquee div { display: flex; align-items: center; width: max-content; animation: slide 45s linear infinite; }
+.marquee span { padding: 0 2rem; font: 400 clamp(2.6rem, 6vw, 5rem)/1.2 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+.marquee img { width: auto; height: clamp(3.2rem, 7vw, 6rem); }
+@keyframes slide { to { transform: translateX(-50%); } }
+

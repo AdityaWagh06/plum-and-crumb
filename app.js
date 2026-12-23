@@ -82,4 +82,8 @@ if ($('#favs')) {
   showFav(FAVOURITES[0]);
   addEventListener('load', () => FAVOURITES.forEach(id => { new Image().src = `images/${id}.webp`; }));
 
+  const words = ['Fresh crumbs', 'cookie', 'Slow coffee', 'bean1', 'Cold scoops', 'donut', 'Late counter', 'croissant'];
+  const strip = words.map((w, i) => i % 2 ? `<img src="images/${w}.webp" alt="">` : `<span>${w}</span>`).join('');
+  $('#marquee').innerHTML = strip.repeat(2);
+
 }
