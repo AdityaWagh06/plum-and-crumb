@@ -257,12 +257,12 @@ if (!calm) {
       .to('.ghost p', { opacity: 0, duration: .06, ease: 'none' }, 0)
       .fromTo('.rings circle', { strokeDashoffset: (_, line) => parseFloat(line.getAttribute('stroke-dasharray')) + 6 }, { strokeDashoffset: 0, duration: .26, stagger: .012 }, .62)
       .to('.about .note', { opacity: 1, y: 0, duration: .1, stagger: .02 }, .84);
-    // Only once the cup has landed does the whole site change colour, and it changes back when the cup leaves.
+    // The whole site changes colour just as the cup touches down, and changes back when the cup leaves.
     const bar = $('meta[name=theme-color]');
-    const tint = gsap.fromTo(document.documentElement, { '--shift': '0%' }, { '--shift': '100%', duration: 1.2, ease: 'sine.inOut', paused: true });
+    const tint = gsap.fromTo(document.documentElement, { '--shift': '0%' }, { '--shift': '100%', duration: .6, ease: 'sine.inOut', paused: true });
     let landed = false;
     tl.eventCallback('onUpdate', () => {
-      const now = tl.progress() > (landed ? .9 : .985);
+      const now = tl.progress() > (landed ? .84 : .9);
       if (now === landed) return;
       landed = now;
       tint.reversed(!now).resume();
