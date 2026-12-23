@@ -29,6 +29,9 @@ button { cursor: pointer; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .7rem 1.6rem; border: 0; border-radius: 99px; background: var(--plum); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s, transform .16s var(--ease); }
 .btn:hover { background: var(--berry); }
 .btn:active { transform: scale(.97); }
+/* frosted glass: needs something colourful behind it, like the hero's oil paint */
+.btn.glass { border: 1px solid #ffffffd9; background: linear-gradient(#ffffff73, #ffffff1f); color: var(--plum); box-shadow: inset 0 1px 1px #fff, inset 0 -6px 12px #ffffff66, 0 10px 26px #4b0f3633; -webkit-backdrop-filter: blur(5px) saturate(1.7); backdrop-filter: blur(5px) saturate(1.7); }
+.btn.glass:hover { background: #ffffffa6; color: var(--berry); }
 .btn.small { min-height: 2.75rem; padding: .5rem 1.3rem; }
 .round { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; flex: none; border: 2px solid var(--plum); border-radius: 50%; background: none; transition: background .2s, color .2s; }
 .round:hover:not(:disabled) { background: var(--plum); color: #fff; }
@@ -74,10 +77,10 @@ main > section:not(.about), .site-footer, .marquee, .menu-page, .menu-cat, .filt
 .about { position: relative; }
 
 /* hero: the drink stands in the gap between the two headline words */
-.hero { position: relative; z-index: 2; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-block: 1.5rem clamp(7rem, 11vw, 13rem); overflow-x: clip; }
+.hero { position: relative; z-index: 2; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-block: 1.5rem clamp(4.5rem, 7vw, 9rem); overflow-x: clip; }
 /* oil painted edge: half on the hero, half over the next section; it is brushed on from the left */
 .paint, .site-footer::before { content: ""; position: absolute; z-index: -1; left: 50%; width: max(100%, 1000px); aspect-ratio: 2600 / 530; translate: -50% 0; background: url(images/paint-edge.webp) center / 100% 100%; pointer-events: none; }
-.paint { top: 100%; margin-top: calc(max(100%, 1000px) * -.177); clip-path: inset(-5% 100% 0 0); }
+.paint { --w: 122%; top: 100%; width: var(--w); margin-top: calc(var(--w) * -.177); clip-path: inset(-5% 100% 0 0); }
 .ready .paint { clip-path: inset(-5% 0 0 0); transition: clip-path 2s .5s cubic-bezier(.6, 0, .2, 1); }
 .site-footer { position: relative; isolation: isolate; }
 .site-footer::before { bottom: 100%; margin-bottom: calc(max(100%, 1000px) * -.075); }
@@ -97,8 +100,11 @@ h1 { font-size: clamp(3rem, 7.6vw, 7rem); }
 .f-bean1 { width: 13%; left: -20%; top: 6%; rotate: 20deg; }
 .f-bean2 { width: 11%; right: -16%; top: 0; rotate: -30deg; }
 .f-bean3 { width: 10%; left: -14%; bottom: 14%; rotate: 70deg; }
-.hero-foot { grid-area: 2/1; display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
-.lede { max-width: 16rem; margin-bottom: 1.4rem; font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; }
+/* text left, button in the middle standing on the paint, address right */
+.hero-foot { grid-area: 2/1; display: grid; grid-template-columns: 1fr auto 1fr; gap: 2rem; }
+.hero-foot > :first-child { display: contents; }
+.hero-foot .btn { align-self: end; margin-top: clamp(8rem, 11.5vw, 15rem); }
+.lede { max-width: 19rem; font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; }
 .hero-foot > :last-child { align-self: start; }
 .meta { font-size: 1rem; text-align: right; }
 /* coffee beans that follow the travelling drink; made in app.js */
@@ -308,8 +314,9 @@ body:has(.bag[open]) { overflow: hidden; }
   .n-c { top: 68%; }
   .n-d { top: 78%; }
   .about-text { order: 0; text-align: center; margin: auto; }
-  .hero { grid-template-rows: auto auto; align-content: end; row-gap: clamp(.8rem, 3.8svh, 2.4rem); padding-block: clamp(.5rem, 2.6svh, 2rem) 7.9rem; }
-  .paint { margin-top: calc(max(100%, 1000px) * -.15); }
+  .hero { grid-template-rows: auto auto; align-content: end; row-gap: clamp(.8rem, 3.8svh, 2.4rem); padding-block: clamp(.5rem, 2.6svh, 2rem) 6rem; }
+  /* moved so that a painted hill rises behind the button */
+  .paint { --w: max(150%, 1350px); margin-top: calc(var(--w) * -.15); translate: -31% 0; }
   .about { padding-top: 6.5rem; row-gap: 2.2rem; }
   .about h2 { font-size: min(8.4vw, 3.6rem); }
   .sprig { top: .5rem !important; width: 4.2rem; }
@@ -327,8 +334,10 @@ body:has(.bag[open]) { overflow: hidden; }
   .f-bean2 { right: -24%; }
   .f-bean3 { left: auto; right: -27%; bottom: 33%; }
   /* the address and hours are left to the visit section and the footer, so the first screen can breathe */
+  .hero-foot { display: block; text-align: center; }
   .hero-foot > :last-child { display: none; }
-  .lede { max-width: 26rem; margin: 0 0 clamp(1rem, 3svh, 1.8rem); font-size: min(1.0625rem, 4.05vw); line-height: 1.4; }
+  .hero-foot .btn { margin: 0; }
+  .lede { max-width: 26rem; margin: 0 auto clamp(1.2rem, 4svh, 2.4rem); font-size: min(1.0625rem, 4.05vw); line-height: 1.4; }
   h1 { font-size: clamp(2.9rem, 13vw, 6rem); }
   .craft-grid, .review-grid { grid-template-columns: minmax(0, 1fr); }
   .craft-grid, .review-grid { gap: 3.5rem; margin-top: 2.5rem; }
