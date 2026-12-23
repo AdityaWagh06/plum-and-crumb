@@ -193,3 +193,15 @@ if ($('#menu')) {
   $('#filters').onclick = e => e.target.dataset.cat && show(e.target.dataset.cat);
   show('All');
 }
+/* ---------- loader ---------- */
+// The CSS also hides the loader after 5s, so a failed image can never trap the page.
+const loader = $('.loader'), started = performance.now();
+const hero = $('.hero-cup');
+Promise.race([
+  Promise.allSettled([document.fonts.ready, hero ? hero.decode() : 0]),
+  new Promise(r => setTimeout(r, 4000)),
+]).then(() => setTimeout(() => {
+  loader.classList.add('done');
+  document.body.classList.add('ready');
+  loader.addEventListener('transitionend', () => loader.remove(), { once: true });
+}, calm ? 0 : Math.max(0, 1300 - (performance.now() - started))));
