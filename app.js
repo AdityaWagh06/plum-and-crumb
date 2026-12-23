@@ -53,6 +53,13 @@ $('#footer').innerHTML = `
     <a href="#header">Back to top ↑</a>
   </div>
   <p class="fine">© ${new Date().getFullYear()} Plum &amp; Crumb. Photos from Unsplash.</p>`;
+document.body.insertAdjacentHTML('beforeend', `
+  <dialog class="bag" id="bag" aria-labelledby="bagTitle">
+    <div class="bag-head"><h2 id="bagTitle">Your bag</h2><button class="round" id="closeBag" aria-label="Close bag">✕</button></div>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-foot" id="bagFoot"><p><span>Total</span><strong id="bagTotal"></strong></p><button class="btn" id="checkout">Send order on WhatsApp</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>`);
 
 const burger = $('#burger'), mobileNav = $('#mobileNav');
 function setNav(open) {
@@ -64,7 +71,74 @@ burger.onclick = () => setNav(mobileNav.hidden);
 mobileNav.onclick = e => e.target.closest('a') && setNav(false);
 addEventListener('keydown', e => e.key === 'Escape' && setNav(false));
 matchMedia('(min-width: 861px)').onchange = () => setNav(false);
+
+/* ---------- bag ---------- */
+// Keys are "id:sizeIndex", values are quantities.
+function cleanBag(raw) {
+  const out = {};
+  for (const [key, qty] of Object.entries(raw || {})) {
+    const [id, size] = key.split(':');
+    if (Object.hasOwn(MENU, id) && MENU[id][3][size] && Number.isInteger(qty) && qty > 0) out[key] = Math.min(qty, 50);
+  }
+  return out;
+}
+let bag = {};
+try { bag = cleanBag(JSON.parse(localStorage.getItem('bag'))); } catch { /* blocked or broken storage: start empty */ }
+const bagLines = b => Object.entries(b).map(([key, qty]) => {
+  const [id, size] = key.split(':'), [name, , , sizes] = MENU[id], [label, price] = sizes[size];
+  return { key, id, name, label, qty, sum: price * qty };
+});
+const bagTotal = b => bagLines(b).reduce((t, l) => t + l.sum, 0);
+console.assert(bagTotal({ 'croissant:0': 2, 'iced:1': 1 }) === 570, 'bag total is wrong');
+console.assert(Object.keys(cleanBag({ 'nope:0': 1, 'iced:9': 1, 'iced:0': -2, 'iced:1': 1 })).join() === 'iced:1', 'bag cleaning is wrong');
+
+function changeBag(key, by) {
+  bag = cleanBag({ ...bag, [key]: (bag[key] || 0) + by });
+  try { localStorage.setItem('bag', JSON.stringify(bag)); } catch { /* still works for this visit */ }
+  drawBag();
+}
+function drawBag() {
+  const lines = bagLines(bag), count = lines.reduce((n, l) => n + l.qty, 0);
+  $('#bagCount').textContent = count;
+  $('#bagCount').hidden = !count;
+  $('#openBag').setAttribute('aria-label', `Open bag, ${count} item${count === 1 ? '' : 's'}`);
+  $('#bagFoot').hidden = !count;
+  $('#bagTotal').textContent = rupees(bagTotal(bag));
+  $('#bagItems').innerHTML = lines.map(l => `
+    <div class="bag-line"><img src="images/${l.id === 'combo' ? 'flatwhite' : l.id}.webp" alt="">
+      <div><h3>${l.name}</h3><p>${l.label}, ${rupees(l.sum)}</p></div>
+      <div class="qty"><button data-key="${l.key}" data-by="-1" aria-label="Remove one ${l.name}">−</button><span>${l.qty}</span><button data-key="${l.key}" data-by="1" aria-label="Add one ${l.name}">+</button></div>
+    </div>`).join('') || `<div class="bag-empty"><img src="images/mug.webp" alt=""><p>Nothing here yet. Start with a coffee.</p><a class="btn" href="menu.html">See the menu</a></div>`;
+}
+$('#bagItems').onclick = e => {
+  const b = e.target.closest('[data-key]');
+  if (!b) return;
+  const { key, by } = b.dataset;
+  changeBag(key, +by);
+  ($(`#bagItems [data-key="${key}"][data-by="${by}"]`) || $('#closeBag')).focus(); // the redraw drops focus
+};
+$('#openBag').onclick = () => { setNav(false); $('#bag').showModal(); };
+$('#closeBag').onclick = () => $('#bag').close();
+$('#bag').onclick = e => e.target === $('#bag') && $('#bag').close();
+addEventListener('storage', e => {
+  if (e.key !== 'bag') return;
+  try { bag = cleanBag(JSON.parse(e.newValue)); drawBag(); } catch { /* ignore bad data */ }
+});
+
 const whatsapp = text => open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+$('#checkout').onclick = () => whatsapp(['Hi Plum & Crumb, I would like to order:', ...bagLines(bag).map(l => `${l.qty} x ${l.name} (${l.label}) ${rupees(l.sum)}`), `Total: ${rupees(bagTotal(bag))}`].join('\n'));
+
+let toastTimer;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-add]');
+  if (!b) return;
+  changeBag(`${b.dataset.add}:${b.dataset.size}`, 1);
+  $('#toast').textContent = `${MENU[b.dataset.add][0]} added to your bag`;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('show'), 2200);
+});
+drawBag();
 
 /* ---------- dishes ---------- */
 const dish = id => {
