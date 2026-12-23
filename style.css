@@ -31,3 +31,23 @@ button { cursor: pointer; }
 .round:hover:not(:disabled) { background: var(--plum); color: #fff; }
 .round:disabled { opacity: .3; cursor: default; }
 
+/* header */
+.site-header { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 5rem; padding: .6rem var(--pad); background: var(--white); border-bottom: 1px solid var(--line); }
+.skip { position: absolute; left: 1rem; top: -5rem; z-index: 2; padding: .6rem 1rem; background: var(--plum); color: #fff; }
+.skip:focus { top: .8rem; }
+.nav-links { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+.nav-links a { padding: .6rem 0; font-weight: 700; text-decoration: none; background: linear-gradient(var(--berry), var(--berry)) 0 85%/0 2px no-repeat; transition: background-size .3s; }
+.nav-links a:hover { background-size: 100% 2px; }
+.logo { font: 400 1.7rem/1 var(--display); text-decoration: none; white-space: nowrap; }
+.logo span { margin: 0 .22em; color: var(--berry); }
+.nav-actions { display: flex; justify-content: flex-end; align-items: center; gap: .7rem; }
+.bag-btn { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 2px solid var(--plum); border-radius: 50%; background: none; }
+.bag-btn svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.bag-btn b { position: absolute; top: -.45rem; right: -.45rem; min-width: 1.4rem; padding: 0 .3rem; border-radius: 99px; background: var(--berry); color: #fff; font-size: .8rem; line-height: 1.4rem; }
+.burger { display: none; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--plum); }
+.burger i { display: block; width: 1.1rem; height: 2px; margin: 5px auto; background: #fff; transition: transform .3s var(--ease); }
+.burger[aria-expanded=true] i:first-child { transform: translateY(3.5px) rotate(45deg); }
+.burger[aria-expanded=true] i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.mobile-nav { position: absolute; inset: 100% 0 auto; display: flex; flex-direction: column; height: calc(100dvh - 100%); padding: 1.5rem var(--pad); background: var(--white); overflow: hidden auto; }
+.mobile-nav a { padding: .55rem 0; font: 400 2.5rem/1.1 var(--display); text-decoration: none; }
+.mobile-nav img { width: 75%; margin: auto -12% -8% auto; rotate: -12deg; }
