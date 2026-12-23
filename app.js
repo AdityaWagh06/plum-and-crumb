@@ -1,4 +1,30 @@
+// id: [name, category, image alt, [[size, price], ...], width, height]
+const MENU = {
+  botanicup: ['House filter to go', 'Coffee', 'Cream takeaway cup with coffee leaves, red cherries and a green wave', [['Small', 150], ['Large', 190]], 744, 1200],
+  iced: ['Iced vanilla latte', 'Coffee', 'Layered iced latte in a tall glass', [['Regular', 210], ['Large', 250]], 576, 1200],
+  flatwhite: ['Flat white', 'Coffee', 'Flat white with latte art on a saucer', [['Single', 190], ['Double', 220]], 957, 796],
+  mocha: ['Iced ribbed mocha', 'Coffee', 'Iced mocha in a ribbed glass', [['Regular', 230], ['Large', 270]], 413, 1200],
+  mug: ['Bottomless mug', 'Coffee', 'Mustard mug filled with black coffee', [['One mug', 160], ['Refills', 240]], 1100, 881],
+  icedmatcha: ['Iced matcha latte', 'Matcha', 'Iced green matcha in a round glass', [['Regular', 240], ['Large', 280]], 1072, 1200],
+  tallmatcha: ['Tall matcha cloud', 'Matcha', 'Matcha over milk in a tall ribbed glass', [['Regular', 270], ['Large', 310]], 431, 1200],
+  croissant: ['Butter croissant', 'Bakes', 'Golden butter croissant', [['One', 160], ['Box of 4', 580]], 1100, 781],
+  cookie: ['Choc-chip cookie', 'Bakes', 'Chocolate chip cookie', [['One', 130], ['Box of 4', 460]], 1100, 974],
+  donut: ['Pink party donut', 'Bakes', 'Pink iced donut with sprinkles', [['One', 140], ['Box of 4', 500]], 1100, 724],
+  chocdonut: ['Dark choc donut', 'Bakes', 'Chocolate glazed donut with sprinkles', [['One', 150], ['Box of 4', 540]], 1100, 693],
+  sugarknot: ['Cinnamon knot', 'Bakes', 'Cinnamon knot with pearl sugar', [['One', 170], ['Box of 4', 620]], 1100, 1192],
+  glazedroll: ['Glazed cinnamon roll', 'Bakes', 'Cinnamon roll with white glaze', [['One', 180], ['Box of 4', 660]], 1100, 723],
+  tiramisu: ['Classic tiramisu', 'Cakes', 'Square of tiramisu with cocoa, mint and coffee beans on a plate', [['Slice', 280], ['Box of 4', 1040]], 1100, 738],
+  cake: ['Truffle layer cake', 'Cakes', 'Slice of chocolate layer cake', [['Slice', 260], ['Whole', 1900]], 1008, 1200],
+  fudge: ['Midnight fudge cake', 'Cakes', 'Dark fudge cake on a white plate', [['Slice', 240], ['With scoop', 320]], 1100, 1072],
+  bluescoop: ['Blue vanilla coupe', 'Scoops', 'Blue ice cream in a glass coupe', [['Two scoops', 220], ['Three', 290]], 869, 1200],
+  sundae: ['Berry ripple sundae', 'Scoops', 'Berry ripple sundae in a glass with a gold spoon', [['Regular', 260], ['Sharing', 420]], 1100, 1083],
+  combo: ['Four o’clock combo', null, 'Flat white with latte art', [['Flat white + croissant', 290]], 957, 796],
+};
+const FAVOURITES = ['croissant', 'tiramisu', 'iced', 'donut', 'bluescoop', 'cake', 'icedmatcha', 'glazedroll'];
+
 const $ = s => document.querySelector(s);
+const rupees = n => '₹' + n.toLocaleString('en-IN');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- shared header, bag and footer ---------- */
 const links = `<a href="index.html#about">About</a><a href="menu.html">Menu</a><a href="index.html#scoops">Our craft</a><a href="index.html#visit">Visit</a>`;
@@ -25,3 +51,35 @@ burger.onclick = () => setNav(mobileNav.hidden);
 mobileNav.onclick = e => e.target.closest('a') && setNav(false);
 addEventListener('keydown', e => e.key === 'Escape' && setNav(false));
 matchMedia('(min-width: 861px)').onchange = () => setNav(false);
+
+/* ---------- dishes ---------- */
+const dish = id => {
+  const [name, , alt, sizes, w, h] = MENU[id];
+  return `<article class="dish"><h3>${name}</h3>
+    <div class="dish-pic"><img src="images/${id}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" draggable="false"></div>
+    <div class="sizes">${sizes.map(([label, price], i) => `<button data-add="${id}" data-size="${i}" aria-label="Add ${name}, ${label}, ${rupees(price)}"><span>${label}</span><b>${rupees(price)}</b><i aria-hidden="true">+</i></button>`).join('')}</div></article>`;
+};
+
+if ($('#favs')) {
+  const favs = $('#favs'), stage = $('#favStage');
+  favs.innerHTML = FAVOURITES.map(id => `<li><button data-fav="${id}">${MENU[id][0]}<small>${rupees(MENU[id][3][0][1])}</small></button></li>`).join('');
+  const showFav = id => {
+    const next = favs.querySelector(`[data-fav="${id}"]`);
+    if (next.getAttribute('aria-pressed') === 'true') return;
+    favs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === next));
+    stage.innerHTML = dish(id);
+    if (!calm) stage.querySelector('img').animate([{ transform: 'translateY(40px) rotate(-10deg) scale(.92)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.23,1,.32,1)' });
+  };
+  favs.onclick = e => { const b = e.target.closest('[data-fav]'); if (b) showFav(b.dataset.fav); };
+  // Wait a moment on hover, so crossing the list to reach the dish does not change it.
+  let hover;
+  favs.onpointerover = e => {
+    const b = e.target.closest('[data-fav]');
+    clearTimeout(hover);
+    if (b && e.pointerType === 'mouse') hover = setTimeout(showFav, 110, b.dataset.fav);
+  };
+  favs.onpointerleave = () => clearTimeout(hover);
+  showFav(FAVOURITES[0]);
+  addEventListener('load', () => FAVOURITES.forEach(id => { new Image().src = `images/${id}.webp`; }));
+
+}
