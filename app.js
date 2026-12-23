@@ -44,6 +44,15 @@ $('#header').innerHTML = `
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav"><i></i><i></i></button>
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>${links}<img src="images/croissant.webp" alt="" loading="lazy"></nav>`;
+$('#footer').innerHTML = `
+  <p class="foot-logo">Plum &amp; Crumb</p>
+  <div class="foot-grid">
+    <nav aria-label="Footer">${links}</nav>
+    <p>12 Orchard Lane<br>Koregaon Park, Pune</p>
+    <p>Every day<br>8 AM to 10 PM</p>
+    <a href="#header">Back to top ↑</a>
+  </div>
+  <p class="fine">© ${new Date().getFullYear()} Plum &amp; Crumb. Photos from Unsplash.</p>`;
 
 const burger = $('#burger'), mobileNav = $('#mobileNav');
 function setNav(open) {

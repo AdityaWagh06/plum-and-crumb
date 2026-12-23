@@ -189,3 +189,13 @@ label { display: grid; gap: .3rem; min-width: 0; font-weight: 700; }
 input { width: 100%; min-width: 0; min-height: 3.1rem; padding: .6rem 0; border: 0; border-bottom: 1px solid var(--plum); border-radius: 0; background: none; font-size: 1.15rem; font-weight: 500; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
+/* footer */
+.site-footer { padding: 4rem var(--pad) 1.5rem; overflow-x: clip; }
+.foot-logo { font-size: clamp(2.4rem, 13.5vw, 13rem); white-space: nowrap; }
+.foot-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding: 2.5rem 0; }
+.foot-grid a { text-decoration: none; font-weight: 700; }
+.foot-grid a:hover { color: var(--berry); }
+.foot-grid nav { display: grid; justify-items: start; }
+.foot-grid nav a { padding: .25rem 0; }
+.fine { font-size: .95rem; }
+
