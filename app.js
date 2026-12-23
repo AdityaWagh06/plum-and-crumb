@@ -35,7 +35,7 @@ const links = `<a href="index.html#about">About</a><a href="menu.html">Menu</a><
 $('#header').innerHTML = `
   <a class="skip" href="#main">Skip to content</a>
   <nav class="nav-links" aria-label="Main">${links}</nav>
-  <a class="logo" href="index.html" aria-label="Plum & Crumb home">Plum<span>&amp;</span>Crumb</a>
+  <a class="logo" href="index.html" aria-label="Plum & Crumb home"><img src="images/logo.svg?v=2" width="44" height="44" alt=""><span>Plum<br>&amp; Crumb</span></a>
   <div class="nav-actions">
     <button class="bag-btn" id="openBag" aria-label="Open bag">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagCount" hidden></b>
