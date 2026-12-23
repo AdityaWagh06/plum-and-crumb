@@ -260,6 +260,9 @@ if (!calm) {
       .to(drink, { scale: () => slot.offsetHeight / drink.offsetHeight, duration: .55 }, .45)
       .to('.ghost p', { opacity: 0, duration: .06, ease: 'none' }, 0)
       .to('.about .note', { opacity: 1, y: 0, duration: .1, stagger: .02 }, .84);
+    // The whole site changes colour on the way down.
+    const bar = $('meta[name=theme-color]');
+    tl.fromTo(document.documentElement, { '--shift': '0%' }, { '--shift': '100%', duration: .45, onUpdate() { bar.content = this.progress() > .5 ? '#b3cee2' : '#ffffff'; } }, .12);
     // Beans spill out, chase the drink along its curve, and are gone before it lands.
     [[-.62, -.3], [.6, -.42], [-.5, .38], [.66, .2], [.1, -.68], [-.12, .66]].forEach(([ox, oy], n) => {
       const bean = new Image(), lag = .03 + n * .015, spot = (v, size) => v * art[size];

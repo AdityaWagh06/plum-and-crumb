@@ -1,7 +1,9 @@
 :root {
-  --white: #fff;
-  --soft: #f5f5f3;
-  --line: #dedcd8;
+  /* 0% is the white arrival, 100% is the powder blue you land in; app.js moves it as the cup travels */
+  --shift: 0%;
+  --white: color-mix(in srgb, #b3cee2 var(--shift), #fff);
+  --soft: color-mix(in srgb, #9fbfd8 var(--shift), #f5f5f3);
+  --line: color-mix(in srgb, #6f97b8 var(--shift), #dedcd8);
   --plum: #4b0f36;
   --berry: #980f36;
   --display: "Gloock", "Times New Roman", serif;
@@ -9,6 +11,7 @@
   --pad: clamp(1.1rem, 4vw, 4rem);
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
+.landed { --shift: 100%; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { background: var(--white); color: var(--plum); font: 500 1.0625rem/1.6 var(--body); overflow-x: clip; }
@@ -64,6 +67,11 @@ button { cursor: pointer; }
 /* full-width sections, one screen each, in two alternating shades */
 main > section, .hero { min-height: calc(100svh - 5rem); align-content: center; padding: clamp(3.5rem, 5vw, 5rem) var(--pad); }
 main > section:nth-of-type(odd), .site-footer { background: var(--soft); }
+
+/* painter's canvas: on every blue area; the parts on screen during the change fade it in with the colour */
+main > section:not(.about), .site-footer, .marquee, .menu-page, .menu-cat, .filters { background-image: url(images/canvas.webp?v=2); background-size: 360px; }
+.site-header::after, .hero::after, .about::after { content: ""; position: absolute; inset: 0; z-index: -2; background: url(images/canvas.webp?v=2) 0 0 / 360px; opacity: var(--shift); pointer-events: none; }
+.about { position: relative; }
 
 /* hero: the drink stands in the gap between the two headline words */
 .hero { position: relative; z-index: 2; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-block: 1.5rem clamp(6.5rem, 9.5vw, 11rem); overflow-x: clip; }
