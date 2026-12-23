@@ -237,18 +237,14 @@ if (!calm) {
     const art = $('.hero-art'), drink = $('.hero-drink'), slot = $('.about-glass'), about = $('.about'), header = $('#header');
     const turn = cupSpin($('.hero-cup')), cup = { turn: 0 };
     about.classList.add('travels');
-    const stage = $('.stage'), size = () => stage.style.setProperty('--tall', `${$('.hero').offsetHeight}px`);
-    size();
-    ScrollTrigger.addEventListener('refreshInit', size);
-    stage.classList.add('long');
-    // Measured inside each section, because the hero sticks while the page scrolls past it.
     const mid = (el, from, size, home, edge) => { const a = el.getBoundingClientRect(); return a[from] + a[size] / 2 - home.getBoundingClientRect()[edge]; };
     const dx = () => mid(slot, 'left', 'width', about, 'left') - mid(art, 'left', 'width', about, 'left');
     const dy = () => mid(slot, 'top', 'height', about, 'top') - mid(art, 'top', 'height', $('.hero'), 'bottom');
     const swing = k => () => k * Math.min(innerWidth * (innerWidth > 860 ? .16 : .13), 240);
     const line = () => `top top+=${header.offsetHeight}`;
-    const tl = gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: '.stage', start: line, endTrigger: about, end: line, scrub: 1.6, invalidateOnRefresh: true } });
-    tl.to(drink, { y: dy, duration: .78 }, .22)
+    const tl = gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: '.stage', start: line, endTrigger: about, end: line, scrub: 1.1, invalidateOnRefresh: true } });
+    // Steady all the way, so the cup stays in view while the page slides past it.
+    tl.to(drink, { y: dy, duration: 1, ease: 'none' }, 0)
       .to(drink, { x: swing(1), duration: .3 }, 0)
       .to(drink, { x: swing(-1), duration: .38 }, .3)
       .to(drink, { x: dx, duration: .32 }, .68)
@@ -261,9 +257,17 @@ if (!calm) {
       .to('.ghost p', { opacity: 0, duration: .06, ease: 'none' }, 0)
       .fromTo('.rings circle', { strokeDashoffset: (_, line) => parseFloat(line.getAttribute('stroke-dasharray')) + 6 }, { strokeDashoffset: 0, duration: .26, stagger: .012 }, .62)
       .to('.about .note', { opacity: 1, y: 0, duration: .1, stagger: .02 }, .84);
-    // The whole site changes colour on the way down.
+    // Only once the cup has landed does the whole site change colour, and it changes back when the cup leaves.
     const bar = $('meta[name=theme-color]');
-    tl.fromTo(document.documentElement, { '--shift': '0%' }, { '--shift': '100%', duration: .45, onUpdate() { bar.content = this.progress() > .5 ? '#b3cee2' : '#ffffff'; } }, .12);
+    const tint = gsap.fromTo(document.documentElement, { '--shift': '0%' }, { '--shift': '100%', duration: 1.2, ease: 'sine.inOut', paused: true });
+    let landed = false;
+    tl.eventCallback('onUpdate', () => {
+      const now = tl.progress() > (landed ? .9 : .985);
+      if (now === landed) return;
+      landed = now;
+      tint.reversed(!now).resume();
+      bar.content = now ? '#b3cee2' : '#ffffff';
+    });
     // Beans spill out, chase the drink along its curve, and are gone before it lands.
     [[-.62, -.3], [.6, -.42], [-.5, .38], [.66, .2], [.1, -.68], [-.12, .66]].forEach(([ox, oy], n) => {
       const bean = new Image(), lag = .03 + n * .015, spot = (v, size) => v * art[size];
@@ -271,7 +275,7 @@ if (!calm) {
       bean.alt = '';
       bean.className = 'spill';
       art.append(bean);
-      tl.to(bean, { y: () => dy() + spot(oy, 'offsetHeight') * .7, duration: .7 }, .22 + lag)
+      tl.to(bean, { y: () => dy() + spot(oy, 'offsetHeight') * .7, duration: 1 - lag, ease: 'none' }, lag)
         .to(bean, { x: () => swing(1)() + spot(ox, 'offsetWidth'), duration: .3 }, lag)
         .to(bean, { x: () => swing(-1)() - spot(ox, 'offsetWidth'), duration: .38 }, lag + .3)
         .to(bean, { rotation: n % 2 ? 200 : -180, duration: .8, ease: 'none' }, lag)
