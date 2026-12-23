@@ -259,6 +259,7 @@ if (!calm) {
       .to(drink, { scale: 1.16, duration: .45 }, 0)
       .to(drink, { scale: () => slot.offsetHeight / drink.offsetHeight, duration: .55 }, .45)
       .to('.ghost p', { opacity: 0, duration: .06, ease: 'none' }, 0)
+      .fromTo('.rings circle', { strokeDashoffset: (_, line) => parseFloat(line.getAttribute('stroke-dasharray')) + 6 }, { strokeDashoffset: 0, duration: .26, stagger: .012 }, .62)
       .to('.about .note', { opacity: 1, y: 0, duration: .1, stagger: .02 }, .84);
     // The whole site changes colour on the way down.
     const bar = $('meta[name=theme-color]');

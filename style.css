@@ -75,6 +75,17 @@ main > section:not(.about), .site-footer, .marquee, .menu-page, .menu-cat, .filt
 
 /* hero: the drink stands in the gap between the two headline words */
 .hero { position: relative; z-index: 2; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-block: 1.5rem clamp(6.5rem, 9.5vw, 11rem); overflow-x: clip; }
+/* oil painted edge: half on the hero, half over the next section; it is brushed on from the left */
+.paint, .site-footer::before { content: ""; position: absolute; z-index: -1; left: 50%; width: max(100%, 1000px); aspect-ratio: 2600 / 530; translate: -50% 0; background: url(images/paint-edge.webp) center / 100% 100%; pointer-events: none; }
+.paint { top: 100%; margin-top: calc(max(100%, 1000px) * -.162); clip-path: inset(-5% 100% 0 0); }
+.ready .paint { clip-path: inset(-5% 0 0 0); transition: clip-path 2s .5s cubic-bezier(.6, 0, .2, 1); }
+.site-footer { position: relative; isolation: isolate; }
+.site-footer::before { bottom: 100%; margin-bottom: calc(max(100%, 1000px) * -.075); }
+main > section:last-child { padding-bottom: clamp(11rem, 17vw, 20rem); }
+.menu-cat:last-child { padding-bottom: clamp(11rem, 17vw, 20rem) !important; }
+/* loose painted coffee sprigs that drift with the scroll */
+.sprig { position: absolute; z-index: -1; width: clamp(7rem, 13vw, 13rem); pointer-events: none; }
+main > section { position: relative; }
 /* the hero waits on screen for this much extra scroll, so the cup can move slowly */
 .stage.long::after { content: ""; display: block; height: 100svh; }
 /* --tall is the hero height, from app.js: on short screens it waits only once its button is in view */
@@ -116,6 +127,11 @@ h1 { font-size: clamp(3rem, 7.6vw, 7rem); }
 .travels .about-glass { visibility: hidden; }
 .travels .note { opacity: 0; transform: translateY(14px); }
 .about { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 1.5rem; padding-top: clamp(5.5rem, 8vw, 9rem); text-align: center; overflow: clip; isolation: isolate; }
+/* blue paint lines circling the landed cup; app.js draws them on as it lands */
+.rings { position: absolute; z-index: -1; left: 50%; top: 50%; height: 116%; aspect-ratio: 1; margin: 0; translate: -50% -50%; overflow: visible; fill: none; stroke: #4a7fb0; stroke-linecap: round; pointer-events: none; }
+.rings g { transform-origin: 200px 200px; animation: turn 90s linear infinite; }
+/* decoration stays under all text of its section and never widens the page */
+main > section, .menu-cat { isolation: isolate; overflow-x: clip; }
 .story > img { grid-area: 1 / 2; }
 .about h2 { order: -2; grid-column: 1 / -1; }
 .about-text { order: -1; text-align: left; }
@@ -300,6 +316,8 @@ body:has(.bag[open]) { overflow: hidden; }
   .n-d { top: 78%; }
   .about-text { order: 0; text-align: center; margin: auto; }
   .hero { grid-template-rows: auto auto; row-gap: 1.2rem; padding-top: 1.4rem; padding-bottom: 9.6rem; }
+  .sprig { top: .5rem !important; width: 4.2rem; }
+  .faq .sprig { display: none; }
   .hero h1 { align-self: stretch; flex-direction: column; font-size: min(25vw, 11rem); }
   .hero h1 span:last-child { align-self: flex-end; }
   .hero-art { height: min(78vw, 30rem); margin: 15vw 0 17vw; }
@@ -335,10 +353,12 @@ body:has(.bag[open]) { overflow: hidden; }
   .combo-buy { grid-column: 1 / -1; margin-top: 1rem; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
 }
+/* lighter lines on phones, where the tiny captions cross them */
+@media (max-width: 600px) { .rings { stroke: #6b9cc6; } }
 @media (max-width: 480px) { .row { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 400px) { .foot-grid { gap: 1.5rem 1rem; } .meta { font-size: .95rem; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
   html { scroll-behavior: auto; }
-  .marquee div, .spin svg { animation: none; }
+  .marquee div, .spin svg, .rings g { animation: none; }
 }
