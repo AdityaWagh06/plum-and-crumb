@@ -235,6 +235,7 @@ if (!calm) {
     });
     // The hero drink swings down in a curve, turning once like a cup on a turntable, and lands exactly on .about-glass.
     const art = $('.hero-art'), drink = $('.hero-drink'), slot = $('.about-glass'), about = $('.about'), header = $('#header');
+    const turn = cupSpin($('.hero-cup')), cup = { turn: 0 };
     about.classList.add('travels');
     const stage = $('.stage'), size = () => stage.style.setProperty('--tall', `${$('.hero').offsetHeight}px`);
     size();
@@ -251,6 +252,7 @@ if (!calm) {
       .to(drink, { x: swing(1), duration: .3 }, 0)
       .to(drink, { x: swing(-1), duration: .38 }, .3)
       .to(drink, { x: dx, duration: .32 }, .68)
+      .to(cup, { turn: 1, duration: 1, onUpdate: () => turn(cup.turn) }, 0)
       .to(drink, { rotation: 7, duration: .3 }, 0)
       .to(drink, { rotation: -9, duration: .38 }, .3)
       .to(drink, { rotation: 0, duration: .32 }, .68)
@@ -258,6 +260,20 @@ if (!calm) {
       .to(drink, { scale: () => slot.offsetHeight / drink.offsetHeight, duration: .55 }, .45)
       .to('.ghost p', { opacity: 0, duration: .06, ease: 'none' }, 0)
       .to('.about .note', { opacity: 1, y: 0, duration: .1, stagger: .02 }, .84);
+    // Beans spill out, chase the drink along its curve, and are gone before it lands.
+    [[-.62, -.3], [.6, -.42], [-.5, .38], [.66, .2], [.1, -.68], [-.12, .66]].forEach(([ox, oy], n) => {
+      const bean = new Image(), lag = .03 + n * .015, spot = (v, size) => v * art[size];
+      bean.src = `images/bean${n % 3 + 1}.webp`;
+      bean.alt = '';
+      bean.className = 'spill';
+      art.append(bean);
+      tl.to(bean, { y: () => dy() + spot(oy, 'offsetHeight') * .7, duration: .7 }, .22 + lag)
+        .to(bean, { x: () => swing(1)() + spot(ox, 'offsetWidth'), duration: .3 }, lag)
+        .to(bean, { x: () => swing(-1)() - spot(ox, 'offsetWidth'), duration: .38 }, lag + .3)
+        .to(bean, { rotation: n % 2 ? 200 : -180, duration: .8, ease: 'none' }, lag)
+        .fromTo(bean, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .14 }, lag + .06)
+        .to(bean, { opacity: 0, scale: .3, duration: .14 }, .66 + n * .01);
+    });
     addEventListener('load', () => ScrollTrigger.refresh());
   });
 }

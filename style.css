@@ -88,6 +88,8 @@ h1 { font-size: clamp(3rem, 7.6vw, 7rem); }
 .lede { max-width: 16rem; margin-bottom: 1.4rem; font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; }
 .hero-foot > :last-child { align-self: start; }
 .meta { font-size: 1rem; text-align: right; }
+/* coffee beans that follow the travelling drink; made in app.js */
+.spill { position: absolute; left: 50%; top: 50%; width: clamp(20px, 7%, 34px); margin: -14px; opacity: 0; filter: drop-shadow(0 8px 6px #2b211c33); will-change: transform; }
 /* phone only: tiny captions around the drink */
 .note { display: none; }
 /* phone only: the part of the headline hidden by the drink, shown faintly on it */
